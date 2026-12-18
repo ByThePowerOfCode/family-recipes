@@ -26,7 +26,7 @@
   const grid = document.getElementById('recipe-grid');
   let recipes = [];
 
-  fetch('/index.json')
+    fetch('{{ "index.json" | relURL }}')
     .then(r => r.json())
     .then(data => { recipes = data; });
 

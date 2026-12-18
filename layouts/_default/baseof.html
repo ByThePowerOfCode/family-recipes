@@ -4,13 +4,14 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>{{ if .Title }}{{ .Title }} | {{ end }}{{ .Site.Title }}</title>
-  <link rel="stylesheet" href="/css/style.css" />
+  <!-- <link rel="stylesheet" href="/css/style.css" /> -->
+  <link rel="stylesheet" href="{{ "css/style.css" | relURL }}" />
 </head>
 <body>
   <header class="site-header">
-    <a href="/" class="brand">🍲 {{ .Site.Title }}</a>
+    <a href="{{ "" | relURL }}" class="brand">🍲 {{ .Site.Title }}</a>
     <nav>
-      <a href="/recipes/">All Recipes</a>
+      <a href="{{ "recipes/" | relURL }}">All Recipes</a>
       <button id="theme-toggle" class="btn-small" aria-label="Toggle Dark Mode">🌓 Theme</button>
     </nav>
   </header>
