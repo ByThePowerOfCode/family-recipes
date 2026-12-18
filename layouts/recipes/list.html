@@ -1,0 +1,18 @@
+{{ define "main" }}
+<h1>All Recipes</h1>
+<div class="recipe-grid">
+  {{ range .Pages }}
+    <a href="{{ .RelPermalink }}" class="recipe-card">
+      <h2>{{ .Title }}</h2>
+      <p class="meta">
+        {{ with .Params.prep_time }}Prep: {{ . }}{{ end }}
+        {{ with .Params.cook_time }} · Cook: {{ . }}{{ end }}
+      </p>
+      <div class="tags">
+        {{ range .Params.appliances }}<span class="tag appliance">{{ . }}</span>{{ end }}
+        {{ range .Params.tags }}<span class="tag">{{ . }}</span>{{ end }}
+      </div>
+    </a>
+  {{ end }}
+</div>
+{{ end }}

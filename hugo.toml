@@ -1,0 +1,9 @@
+baseURL = 'http://localhost:1313/'
+languageCode = 'en-us'
+title = 'Family Recipe Book'
+
+[outputs]
+  home = ['HTML', 'JSON']
+
+[markup.goldmark.renderer]
+  unsafe = true

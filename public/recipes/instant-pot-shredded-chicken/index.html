@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Instant Pot Shredded Chicken | Family Recipe Book</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <a href="/" class="brand">🍲 Family Recipe Book</a>
+    <nav>
+      <a href="/recipes/">All Recipes</a>
+      <button id="theme-toggle" class="btn-small" aria-label="Toggle Dark Mode">🌓 Theme</button>
+    </nav>
+  </header>
+
+  <main class="container">
+    
+<article class="recipe-detail">
+  <div class="recipe-header">
+    <h1>Instant Pot Shredded Chicken</h1>
+    <div class="recipe-actions">
+      <button id="wakelock-btn" class="btn-small">📱 Keep Screen On</button>
+      <button onclick="window.print()" class="btn-small">🖨️ Print</button>
+    </div>
+  </div>
+
+  <p class="meta">
+    <strong>Prep:</strong> 5 min
+     · <strong>Cook:</strong> 15 min
+     · <strong>Servings:</strong> 6
+  </p>
+
+  <div class="tags">
+    <span class="tag appliance">Instant Pot</span>
+    <span class="tag">dinner</span><span class="tag">meal-prep</span><span class="tag">kid-approved</span>
+  </div>
+
+  <div class="recipe-content">
+    <h2 id="ingredients">Ingredients</h2>
+<ul>
+<li>2 lbs boneless, skinless chicken breasts</li>
+<li>1 cup chicken broth</li>
+<li>1 tsp garlic powder</li>
+<li>1 tsp onion powder</li>
+<li>Salt and pepper to taste</li>
+</ul>
+<h2 id="instructions">Instructions</h2>
+<ol>
+<li>Place chicken, broth, and seasonings into the Instant Pot.</li>
+<li>Cook on <strong>High Pressure</strong> for 12 minutes.</li>
+<li>Natural release for 5 minutes, then quick release.</li>
+<li>Shred with two forks and toss in the broth.</li>
+</ol>
+
+  </div>
+</article>
+
+<script>
+  const btn = document.getElementById('wakelock-btn');
+  let wakeLock = null;
+
+  btn.addEventListener('click', async () => {
+    if (!('wakeLock' in navigator)) {
+      btn.textContent = 'Not Supported';
+      return;
+    }
+    try {
+      if (wakeLock) {
+        await wakeLock.release();
+        wakeLock = null;
+        btn.textContent = '📱 Keep Screen On';
+      } else {
+        wakeLock = await navigator.wakeLock.request('screen');
+        btn.textContent = '💡 Screen Awake';
+      }
+    } catch (err) {
+      btn.textContent = '⚠️ Unavailable';
+    }
+  });
+</script>
+
+  </main>
+
+  <script>
+    const html = document.documentElement;
+    const saved = localStorage.getItem('theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    html.setAttribute('data-theme', saved);
+
+    document.getElementById('theme-toggle').addEventListener('click', () => {
+      const next = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      html.setAttribute('data-theme', next);
+      localStorage.setItem('theme', next);
+    });
+  </script>
+</body>
+</html>

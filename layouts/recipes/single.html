@@ -1,0 +1,50 @@
+{{ define "main" }}
+<article class="recipe-detail">
+  <div class="recipe-header">
+    <h1>{{ .Title }}</h1>
+    <div class="recipe-actions">
+      <button id="wakelock-btn" class="btn-small">📱 Keep Screen On</button>
+      <button onclick="window.print()" class="btn-small">🖨️ Print</button>
+    </div>
+  </div>
+
+  <p class="meta">
+    {{ with .Params.prep_time }}<strong>Prep:</strong> {{ . }}{{ end }}
+    {{ with .Params.cook_time }} · <strong>Cook:</strong> {{ . }}{{ end }}
+    {{ with .Params.servings }} · <strong>Servings:</strong> {{ . }}{{ end }}
+  </p>
+
+  <div class="tags">
+    {{ range .Params.appliances }}<span class="tag appliance">{{ . }}</span>{{ end }}
+    {{ range .Params.tags }}<span class="tag">{{ . }}</span>{{ end }}
+  </div>
+
+  <div class="recipe-content">
+    {{ .Content }}
+  </div>
+</article>
+
+<script>
+  const btn = document.getElementById('wakelock-btn');
+  let wakeLock = null;
+
+  btn.addEventListener('click', async () => {
+    if (!('wakeLock' in navigator)) {
+      btn.textContent = 'Not Supported';
+      return;
+    }
+    try {
+      if (wakeLock) {
+        await wakeLock.release();
+        wakeLock = null;
+        btn.textContent = '📱 Keep Screen On';
+      } else {
+        wakeLock = await navigator.wakeLock.request('screen');
+        btn.textContent = '💡 Screen Awake';
+      }
+    } catch (err) {
+      btn.textContent = '⚠️ Unavailable';
+    }
+  });
+</script>
+{{ end }}

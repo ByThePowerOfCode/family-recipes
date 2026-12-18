@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Kid-Approved on Family Recipe Book</title>
+    <link>http://localhost:1313/tags/kid-approved/</link>
+    <description>Recent content in Kid-Approved on Family Recipe Book</description>
+    <generator>Hugo</generator>
+    <language>en-us</language>
+    <lastBuildDate>Fri, 18 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <atom:link href="http://localhost:1313/tags/kid-approved/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Instant Pot Shredded Chicken</title>
+      <link>http://localhost:1313/recipes/instant-pot-shredded-chicken/</link>
+      <pubDate>Fri, 18 Dec 2026 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/recipes/instant-pot-shredded-chicken/</guid>
+      <description>&lt;h2 id=&#34;ingredients&#34;&gt;Ingredients&lt;/h2&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;2 lbs boneless, skinless chicken breasts&lt;/li&gt;&#xA;&lt;li&gt;1 cup chicken broth&lt;/li&gt;&#xA;&lt;li&gt;1 tsp garlic powder&lt;/li&gt;&#xA;&lt;li&gt;1 tsp onion powder&lt;/li&gt;&#xA;&lt;li&gt;Salt and pepper to taste&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;h2 id=&#34;instructions&#34;&gt;Instructions&lt;/h2&gt;&#xA;&lt;ol&gt;&#xA;&lt;li&gt;Place chicken, broth, and seasonings into the Instant Pot.&lt;/li&gt;&#xA;&lt;li&gt;Cook on &lt;strong&gt;High Pressure&lt;/strong&gt; for 12 minutes.&lt;/li&gt;&#xA;&lt;li&gt;Natural release for 5 minutes, then quick release.&lt;/li&gt;&#xA;&lt;li&gt;Shred with two forks and toss in the broth.&lt;/li&gt;&#xA;&lt;/ol&gt;</description>
+    </item>
+  </channel>
+</rss>

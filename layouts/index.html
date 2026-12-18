@@ -1,0 +1,58 @@
+{{ define "main" }}
+<section class="hero">
+  <h1>Welcome to the Family Kitchen</h1>
+  <p>Quick access to our go-to dinners, meal prep staples, and favorite recipes.</p>
+  <input type="search" id="search-input" placeholder="Search recipes, appliances, or tags..." class="search-bar" />
+</section>
+
+<section id="recipe-grid" class="recipe-grid">
+  {{ range (where .Site.RegularPages "Section" "recipes") }}
+    <a href="{{ .RelPermalink }}" class="recipe-card">
+      <h2>{{ .Title }}</h2>
+      <p class="meta">
+        {{ with .Params.prep_time }}Prep: {{ . }}{{ end }}
+        {{ with .Params.cook_time }} · Cook: {{ . }}{{ end }}
+      </p>
+      <div class="tags">
+        {{ range .Params.appliances }}<span class="tag appliance">{{ . }}</span>{{ end }}
+        {{ range .Params.tags }}<span class="tag">{{ . }}</span>{{ end }}
+      </div>
+    </a>
+  {{ end }}
+</section>
+
+<script>
+  const searchInput = document.getElementById('search-input');
+  const grid = document.getElementById('recipe-grid');
+  let recipes = [];
+
+  fetch('/index.json')
+    .then(r => r.json())
+    .then(data => { recipes = data; });
+
+  searchInput.addEventListener('input', (e) => {
+    const q = e.target.value.toLowerCase().trim();
+    const filtered = recipes.filter(r =>
+      r.title.toLowerCase().includes(q) ||
+      (r.appliances || []).some(a => a.toLowerCase().includes(q)) ||
+      (r.tags || []).some(t => t.toLowerCase().includes(q))
+    );
+
+    if (!filtered.length) {
+      grid.innerHTML = '<p>No matching recipes found.</p>';
+      return;
+    }
+
+    grid.innerHTML = filtered.map(r => `
+      <a href="${r.url}" class="recipe-card">
+        <h2>${r.title}</h2>
+        <p class="meta">${r.prep_time ? 'Prep: ' + r.prep_time : ''}${r.cook_time ? ' · Cook: ' + r.cook_time : ''}</p>
+        <div class="tags">
+          ${(r.appliances || []).map(a => `<span class="tag appliance">${a}</span>`).join('')}
+          ${(r.tags || []).map(t => `<span class="tag">${t}</span>`).join('')}
+        </div>
+      </a>
+    `).join('');
+  });
+</script>
+{{ end }}

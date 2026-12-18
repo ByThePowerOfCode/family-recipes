@@ -1,0 +1,14 @@
+[
+  {{- $pages := where .Site.RegularPages "Section" "recipes" -}}
+  {{- range $index, $page := $pages -}}
+    {{- if $index }},{{ end }}
+    {
+      "title": {{ $page.Title | jsonify }},
+      "url": {{ $page.RelPermalink | jsonify }},
+      "appliances": {{ $page.Params.appliances | default (slice) | jsonify }},
+      "tags": {{ $page.Params.tags | default (slice) | jsonify }},
+      "prep_time": {{ $page.Params.prep_time | default "" | jsonify }},
+      "cook_time": {{ $page.Params.cook_time | default "" | jsonify }}
+    }
+  {{- end -}}
+]

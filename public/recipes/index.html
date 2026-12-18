@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Recipes | Family Recipe Book</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <a href="/" class="brand">🍲 Family Recipe Book</a>
+    <nav>
+      <a href="/recipes/">All Recipes</a>
+      <button id="theme-toggle" class="btn-small" aria-label="Toggle Dark Mode">🌓 Theme</button>
+    </nav>
+  </header>
+
+  <main class="container">
+    
+<h1>All Recipes</h1>
+<div class="recipe-grid">
+  
+    <a href="/recipes/instant-pot-shredded-chicken/" class="recipe-card">
+      <h2>Instant Pot Shredded Chicken</h2>
+      <p class="meta">
+        Prep: 5 min
+         · Cook: 15 min
+      </p>
+      <div class="tags">
+        <span class="tag appliance">Instant Pot</span>
+        <span class="tag">dinner</span><span class="tag">meal-prep</span><span class="tag">kid-approved</span>
+      </div>
+    </a>
+  
+</div>
+
+  </main>
+
+  <script>
+    const html = document.documentElement;
+    const saved = localStorage.getItem('theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    html.setAttribute('data-theme', saved);
+
+    document.getElementById('theme-toggle').addEventListener('click', () => {
+      const next = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      html.setAttribute('data-theme', next);
+      localStorage.setItem('theme', next);
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+	<meta name="generator" content="Hugo 0.147.9"><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Family Recipe Book | Family Recipe Book</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <a href="/" class="brand">🍲 Family Recipe Book</a>
+    <nav>
+      <a href="/recipes/">All Recipes</a>
+      <button id="theme-toggle" class="btn-small" aria-label="Toggle Dark Mode">🌓 Theme</button>
+    </nav>
+  </header>
+
+  <main class="container">
+    
+<section class="hero">
+  <h1>Welcome to the Family Kitchen</h1>
+  <p>Quick access to our go-to dinners, meal prep staples, and favorite recipes.</p>
+  <input type="search" id="search-input" placeholder="Search recipes, appliances, or tags..." class="search-bar" />
+</section>
+
+<section id="recipe-grid" class="recipe-grid">
+  
+    <a href="/recipes/instant-pot-shredded-chicken/" class="recipe-card">
+      <h2>Instant Pot Shredded Chicken</h2>
+      <p class="meta">
+        Prep: 5 min
+         · Cook: 15 min
+      </p>
+      <div class="tags">
+        <span class="tag appliance">Instant Pot</span>
+        <span class="tag">dinner</span><span class="tag">meal-prep</span><span class="tag">kid-approved</span>
+      </div>
+    </a>
+  
+</section>
+
+<script>
+  const searchInput = document.getElementById('search-input');
+  const grid = document.getElementById('recipe-grid');
+  let recipes = [];
+
+  fetch('/index.json')
+    .then(r => r.json())
+    .then(data => { recipes = data; });
+
+  searchInput.addEventListener('input', (e) => {
+    const q = e.target.value.toLowerCase().trim();
+    const filtered = recipes.filter(r =>
+      r.title.toLowerCase().includes(q) ||
+      (r.appliances || []).some(a => a.toLowerCase().includes(q)) ||
+      (r.tags || []).some(t => t.toLowerCase().includes(q))
+    );
+
+    if (!filtered.length) {
+      grid.innerHTML = '<p>No matching recipes found.</p>';
+      return;
+    }
+
+    grid.innerHTML = filtered.map(r => `
+      <a href="${r.url}" class="recipe-card">
+        <h2>${r.title}</h2>
+        <p class="meta">${r.prep_time ? 'Prep: ' + r.prep_time : ''}${r.cook_time ? ' · Cook: ' + r.cook_time : ''}</p>
+        <div class="tags">
+          ${(r.appliances || []).map(a => `<span class="tag appliance">${a}</span>`).join('')}
+          ${(r.tags || []).map(t => `<span class="tag">${t}</span>`).join('')}
+        </div>
+      </a>
+    `).join('');
+  });
+</script>
+
+  </main>
+
+  <script>
+    const html = document.documentElement;
+    const saved = localStorage.getItem('theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    html.setAttribute('data-theme', saved);
+
+    document.getElementById('theme-toggle').addEventListener('click', () => {
+      const next = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      html.setAttribute('data-theme', next);
+      localStorage.setItem('theme', next);
+    });
+  </script>
+</body>
+</html>
